@@ -1,0 +1,166 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* Color Palette - Premium Editorial Minimalist */
+  --color-canvas-bg: #FAF9F6;       /* Alabaster / Warm Off-white */
+  --color-card-bg: #FFFFFF;         /* Pure White */
+  --color-onyx: #111111;            /* Rich Onyx Black */
+  --color-slate: #555555;           /* Soft Charcoal Gray */
+  --color-slate-light: #888888;     /* Light Muted Gray */
+  --color-taupe: #8E7F70;           /* Warm Earthy Sand Accent */
+  --color-taupe-dark: #6D5E51;      /* Deep Earthy Sand Accent */
+  --color-taupe-light: #EFECE8;     /* Pale Earthy Sand */
+  --color-border: #E5E2DB;          /* Warm soft border gray */
+  --color-border-light: #F0EEEA;    /* Extra light gray */
+  --color-overlay: rgba(17, 17, 17, 0.4); /* Dark transparency */
+  --color-success: #2A7B4C;         /* Premium Emerald green */
+  --color-error: #B93C3C;           /* Minimal brick red */
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Font Weights */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing Grid (4px based) */
+  --space-2xs: 0.25rem;  /* 4px */
+  --space-xs: 0.5rem;    /* 8px */
+  --space-sm: 0.75rem;   /* 12px */
+  --space-md: 1rem;      /* 16px */
+  --space-lg: 1.5rem;    /* 24px */
+  --space-xl: 2rem;      /* 32px */
+  --space-2xl: 3rem;     /* 48px */
+  --space-3xl: 4.5rem;    /* 72px */
+  --space-4xl: 6rem;     /* 96px */
+
+  /* Navigation Layout */
+  --nav-height-desktop: 80px;
+  --nav-height-mobile: 64px;
+
+  /* Component Shadows & Radii */
+  --radius-sm: 2px;      /* Minimal borders */
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.08);
+
+  /* Animation Easings & Durations */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --transition-fast: 0.2s var(--ease-out-quart);
+  --transition-medium: 0.4s var(--ease-out-quart);
+  --transition-slow: 0.7s var(--ease-out-quart);
+  --transition-editorial: 1.2s var(--ease-in-out-quart);
+}
+
+/* Base Keyframe Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(1.05);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes drawLine {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes bounceItem {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes spinnerRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Utility Animation Classes */
+.anim-fade-in {
+  animation: fadeIn var(--transition-medium) forwards;
+}
+
+.anim-slide-up {
+  animation: slideUp var(--transition-medium) forwards;
+}
+
+.anim-slide-down {
+  animation: slideDown var(--transition-medium) forwards;
+}
+
+.anim-zoom-in {
+  animation: zoomIn var(--transition-slow) forwards;
+}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aura Studio - Contemporary clothing brand. Find modern, minimalist fashion apparel for men and women. Crafted with premium details and architectural design.">
+  <meta name="keywords" content="fashion, clothing, minimal, premium, men's wear, women's wear, online store, boutique">
+  <title>AURA STUDIO | Contemporary Premium Apparel</title>
+  
+  <!-- Preconnect Google Fonts for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Favicon placeholder (Uses character entity dot) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⊙</text></svg>">
+
+  <!-- Core CSS Stylesheet Modules -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- Responsive Navigation Bar -->
+  <header class="navbar" id="app-navbar">
+    <div class="container">
+      <div class="nav-left">
+        <button class="mobile-nav-toggle" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <a href="#/" class="brand-logo">AURA STUDIO</a>
+        <nav class="nav-links">
+          <a href="#/shop?category=women">Women</a>
+          <a href="#/shop?category=men">Men</a>
+          <a href="#/shop">Collections</a>
+        </nav>
+      </div>
+
+      <div class="nav-right">
+        <!-- Expandable Search -->
+        <div class="search-container" id="nav-search-bar">
+          <div class="search-input-wrapper">
+            <input type="text" class="search-input" placeholder="Search collection...">
+          </div>
+          <button class="search-btn" aria-label="Search">🔍</button>
+        </div>
+
+        <!-- User Profile (Auth Modal Trigger) -->
+        <button class="nav-icon-btn profile-toggle" aria-label="User Account" id="nav-profile-btn">
+          👤
+        </button>
+
+        <!-- Cart Drawer Toggle -->
+        <button class="nav-icon-btn cart-toggle" aria-label="Shopping Cart" id="nav-cart-btn">
+          👜
+          <span class="cart-badge" style="display: none;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Router Containers (Active class injected dynamically by js/router.js) -->
+  <main id="main-content">
+    <div id="home-view" class="view-container"></div>
+    <div id="shop-view" class="view-container"></div>
+    <div id="product-view" class="view-container"></div>
+    <div id="cart-view" class="view-container"></div>
+    <div id="checkout-view" class="view-container"></div>
+    <div id="profile-view" class="view-container"></div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer" id="app-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>Aura Studio</h3>
+          <p>Elevating daily garments into works of architectural layout and premium comfort.</p>
+          <div class="footer-socials">
+            <a href="https://instagram.com" target="_blank" aria-label="Instagram">IG</a>
+            <a href="https://pinterest.com" target="_blank" aria-label="Pinterest">PT</a>
+            <a href="https://tiktok.com" target="_blank" aria-label="TikTok">TT</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Collection</h4>
+          <ul class="footer-links">
+            <li><a href="#/shop?category=women">Women's Wear</a></li>
+            <li><a href="#/shop?category=men">Men's Wear</a></li>
+            <li><a href="#/shop">New Arrivals</a></li>
+            <li><a href="#/shop?sale=true">Sale Staples</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#/">About Aura</a></li>
+            <li><a href="#/">Sustainability</a></li>
+            <li><a href="#/">Careers</a></li>
+            <li><a href="#/">Contact Studio</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col-news">
+          <div class="footer-newsletter">
+            <h4>Newsletter</h4>
+            <p>Subscribe to receive seasonal collection previews and curated editorials.</p>
+            <form class="newsletter-form">
+              <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+              <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Aura Studio. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#/">Privacy Policy</a>
+          <a href="#/">Terms of Service</a>
+          <a href="#/">Accessibility Statement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sliding Cart Drawer Panel -->
+  <div class="cart-drawer-backdrop" id="cart-drawer-container">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <h3 class="cart-drawer-title">Your Bag</h3>
+        <button class="cart-drawer-close" aria-label="Close Cart Bag">✕</button>
+      </div>
+
+      <!-- Scrollable Cart Drawer Items Slot -->
+      <div class="cart-drawer-items">
+        <!-- Dynamically Loaded -->
+      </div>
+
+      <!-- Drawer checkout bar -->
+      <div class="cart-drawer-footer">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span class="cart-summary-subtotal-val" style="font-weight: var(--weight-bold);">$0.00</span>
+        </div>
+        <p style="font-size: 0.75rem; color: var(--color-slate-light); margin-bottom: var(--space-md);">Taxes and shipping calculated at checkout stage.</p>
+        <div class="cart-drawer-actions">
+          <a href="#/cart" class="btn btn-secondary btn-full" style="text-align: center;">View Bag Detail</a>
+          <a href="#/checkout" class="btn btn-primary btn-full cart-drawer-checkout-btn" style="text-align: center;">Checkout Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Modal: User Login & Signup -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <button class="modal-close" aria-label="Close Portal">✕</button>
+      </div>
+      <div class="modal-tabs">
+        <div class="modal-tab active" data-tab="login">Sign In</div>
+        <div class="modal-tab" data-tab="signup">Create Account</div>
+      </div>
+      <div class="modal-content">
+        <!-- Login Form -->
+        <form class="auth-form active" id="form-login">
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" class="form-input" required placeholder="name@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password *</label>
+            <input type="password" class="form-input" required placeholder="Enter password">
+          </div>
+          <div class="form-row">
+            <label class="checkbox-label">
+              <input type="checkbox" class="checkbox-input" checked>
+              Keep me signed in
+            </label>
+            <a href="#/" class="forgot-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" style="margin-top: var(--space-sm);">Sign In</button>
+        </form>
+
+        <!-- Signup Form -->
+        <form class="auth-form" id="form-signup">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-input" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" class="form-input" required placeholder="name@example.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password *</label>
+            <input type="password" class="form-input" required placeholder="Create strong password">
+          </div>
+          <label class="checkbox-label" style="font-size: 0.8rem;">
+            <input type="checkbox" class="checkbox-input" required>
+            I agree to Terms & Privacy Policy
+          </label>
+          <button type="submit" class="btn btn-primary btn-full" style="margin-top: var(--space-sm);">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Modal: Order Confirmation -->
+  <div class="modal-backdrop" id="confirmation-modal">
+    <div class="modal-container">
+      <!-- Injected Dynamically inside js/app.js -->
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="notification-toast" role="alert" aria-live="polite">
+    <!-- Updated via JavaScript -->
+  </div>
+
+  <!-- Main JavaScript App Controller -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

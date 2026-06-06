@@ -1,0 +1,18 @@
+{
+  "name": "aura-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premium minimal eCommerce fashion website for Aura Studio",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0"
+  },
+  "dependencies": {
+    "@insforge/sdk": "^1.3.0"
+  }
+}
